@@ -31,7 +31,7 @@ h2 em{font-style:normal;color:var(--pri)}
 .hero h1{font-size:clamp(28px,5.4vw,50px);line-height:1.1;font-weight:900;text-align:center;letter-spacing:-1px}
 .hero h1 span{color:var(--pri)}
 .hero .sub{text-align:center;font-size:clamp(16px,2.4vw,19px);color:var(--mut);max-width:760px;margin:16px auto 0}
-.hero img{margin:22px auto 0;max-width:640px;width:100%}
+.hero img{margin:22px auto 0;max-width:560px;width:100%;height:auto}
 /* preview */
 .prev{background:var(--bg)}
 .mq{overflow:hidden;margin-top:30px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -78,8 +78,8 @@ h2 em{font-style:normal;color:var(--pri)}
 .bon{background:#fffaf0}
 .bgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:30px}
 .bc{background:#fff;border:2px solid #f3dea5;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.bc .im{background:linear-gradient(135deg,#0e5f5a,#14968c);padding:18px 18px 0;display:flex;justify-content:center;height:230px;overflow:hidden}
-.bc .im img{width:170px;border-radius:20px 20px 0 0;border:6px solid #111;border-bottom:0;object-fit:cover;object-position:top}
+.bc .im{background:#fff;border-bottom:1px solid #f3dea5}
+.bc .im img{width:100%;height:auto;aspect-ratio:1/1}
 .bc .tx{padding:18px}
 .bc .n{font-size:12px;font-weight:800;color:#b07800;letter-spacing:.5px}
 .bc h3{font-size:18px;line-height:1.25;margin-top:4px}
@@ -148,7 +148,7 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 <span class="tag">💊 App + PDF · Para técnicos, enfermeiros e estudantes</span>
 <h1>+80 Mapas Mentais de <span>Farmacologia para Enfermagem</span></h1>
 <p class="sub">Cada medicamento em uma página: como age, como preparar e administrar, os <b>cuidados de enfermagem</b> e o <b>alerta de plantão</b> com o erro mais comum. Tudo num app no seu celular para consultar em segundos.</p>
-<img src="img/hero.webp" alt="Mapas mentais de farmacologia para enfermagem no app e em PDF" width="840" height="750">
+<img src="img/mockup.webp" alt="Mapas mentais de farmacologia para enfermagem no app e em PDF" width="768" height="768">
 <a class="cta" href="#planos">Quero acessar os mapas</a>
 <div class="seals"><span>⚡ Acesso imediato</span><span>💳 Pagamento único</span><span>🛡️ 7 dias de garantia</span></div>
 <p class="seals" style="margin-top:6px">📩 Receba o acesso no seu WhatsApp e no e-mail</p>
@@ -231,12 +231,12 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 <h2>E não para por aí: você também recebe <em>6 bônus</em> no plano Completo</h2>
 <p class="lead">Ferramentas que você usa no plantão, todas dentro do app.</p>
 <div class="bgr">
-<div class="bc"><div class="im"><img loading="lazy" src="img/t-calc.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #1</div><h3>Calculadora de Gotejamento e Doses</h3><p>Gotas/min, microgotas, mL/h, regra de três da dose e transformação de soro, com a fórmula aparecendo na tela.</p><div class="pr"><s>R$ 27,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/t-dva.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #2</div><h3>Guia de Drogas Vasoativas e Diluições</h3><p>Noradrenalina, adrenalina, dobutamina, nitroprussiato e mais, com calculadora de mcg/kg/min para mL/h.</p><div class="pr"><s>R$ 29,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/t-flash.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #3</div><h3>+80 Flashcards de Farmacologia</h3><p>Toque para virar e revise classe, cuidados e alerta de cada remédio em poucos minutos.</p><div class="pr"><s>R$ 19,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/t-casos.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #4</div><h3>+50 Casos Clínicos de Plantão</h3><p>Situações reais com resposta comentada: depressão respiratória por opioide, extravasamento, intoxicação por magnésio e muito mais.</p><div class="pr"><s>R$ 24,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/t-antid.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #5</div><h3>Tabela de Antídotos</h3><p>O antídoto de cada intoxicação comum, para encontrar em segundos.</p><div class="pr"><s>R$ 14,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/t-bonus.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #6</div><h3>Os 9 Certos da Medicação</h3><p>O checklist de segurança para conferir antes de cada administração.</p><div class="pr"><s>R$ 9,90</s><span>GRÁTIS</span></div></div></div>
+<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-1.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #1</div><h3>Calculadora de Gotejamento e Doses</h3><p>Gotas/min, microgotas, mL/h, regra de três da dose e transformação de soro, com a fórmula aparecendo na tela.</p><div class="pr"><s>R$ 27,90</s><span>GRÁTIS</span></div></div></div>
+<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-2.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #2</div><h3>Guia de Drogas Vasoativas e Diluições</h3><p>Noradrenalina, adrenalina, dobutamina, nitroprussiato e mais, com calculadora de mcg/kg/min para mL/h.</p><div class="pr"><s>R$ 29,90</s><span>GRÁTIS</span></div></div></div>
+<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-3.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #3</div><h3>+80 Flashcards de Farmacologia</h3><p>Toque para virar e revise classe, cuidados e alerta de cada remédio em poucos minutos.</p><div class="pr"><s>R$ 19,90</s><span>GRÁTIS</span></div></div></div>
+<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-4.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #4</div><h3>+50 Casos Clínicos de Plantão</h3><p>Situações reais com resposta comentada: depressão respiratória por opioide, extravasamento, intoxicação por magnésio e muito mais.</p><div class="pr"><s>R$ 24,90</s><span>GRÁTIS</span></div></div></div>
+<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-5.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #5</div><h3>Tabela de Antídotos</h3><p>O antídoto de cada intoxicação comum, para encontrar em segundos.</p><div class="pr"><s>R$ 14,90</s><span>GRÁTIS</span></div></div></div>
+<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-6.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #6</div><h3>Os 9 Certos da Medicação</h3><p>O checklist de segurança para conferir antes de cada administração.</p><div class="pr"><s>R$ 9,90</s><span>GRÁTIS</span></div></div></div>
 </div></div></section>
 
 <section class="planos" id="planos"><div class="w">
