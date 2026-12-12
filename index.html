@@ -307,7 +307,6 @@ setInterval(()=>{t=Math.max(0,t-1);try{sessionStorage.setItem('tm',t)}catch(e){}
 function abrirPop(){document.getElementById('pop').classList.add('on')}
 document.getElementById('pop').addEventListener('click',e=>{if(e.target.id==='pop')e.currentTarget.classList.remove('on')});
 // repassa UTMs para os checkouts
-(function(){const q=location.search;if(!q)return;document.querySelectorAll('a[href^="http"]').forEach(a=>{a.href+=(a.href.includes('?')?'&':'?')+q.slice(1)})})();
 </script>
 </body>
 </html>
