@@ -25,8 +25,10 @@
 body{font-family:Poppins,system-ui,sans-serif;color:var(--tx);background:#fff;line-height:1.5}
 img{max-width:100%;display:block}
 .w{max-width:1040px;margin:0 auto;padding:0 18px}
-.bar{background:var(--red);color:#fff;text-align:center;font-size:13.5px;font-weight:600;padding:9px 12px}
-.bar b{background:rgba(0,0,0,.18);padding:2px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.bar{background:#c40000;color:#fff;text-align:center;font-size:14px;font-weight:800;letter-spacing:.2px;text-transform:uppercase;padding:9px 12px;position:sticky;top:0;z-index:30}
+.bar b{display:inline-block;background:#fff;color:#c40000;border-radius:6px;padding:1px 8px;margin-left:6px;font-weight:900;font-variant-numeric:tabular-nums;animation:pz 1s infinite}
+@keyframes pz{50%{transform:scale(1.08)}}
+@media(max-width:480px){.bar{font-size:12px;padding:8px 6px;white-space:nowrap}.bar b{margin-left:4px;padding:1px 6px}}
 section{padding:56px 0}
 h2{font-size:clamp(24px,4.4vw,36px);line-height:1.18;font-weight:800;text-align:center;letter-spacing:-.4px}
 h2 em{font-style:normal;color:var(--pri)}
@@ -154,7 +156,7 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 </style>
 </head>
 <body>
-<div class="bar">⚡ Condição de lançamento do app: valores promocionais por tempo limitado · <b id="tm">15:00</b></div>
+<div class="bar">🚨 Preço de lançamento acaba em <b id="tm">15:00</b></div>
 
 <header class="hero"><div class="w">
 <span class="tag">💊 App + PDF · Para técnicos, enfermeiros e estudantes</span>
