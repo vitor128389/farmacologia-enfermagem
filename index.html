@@ -148,6 +148,9 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 .pbx p{color:var(--mut);font-size:14.5px}
 .pbx .pre .v{font-size:42px}
 .pbx .no{display:block;margin-top:12px;color:var(--mut);font-size:13.5px;text-decoration:underline;cursor:pointer;background:none;border:0;font-family:inherit;width:100%}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr)}}
+.gal img{width:100%;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.15);cursor:zoom-in;background:#fff}
+#zm{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:99;padding:12px;cursor:zoom-out}#zm.on{display:flex}#zm img{max-width:100%;max-height:100%;border-radius:8px}
 </style>
 </head>
 <body>
@@ -157,7 +160,7 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 <span class="tag">💊 App + PDF · Para técnicos, enfermeiros e estudantes</span>
 <h1>+80 Mapas Mentais de <span>Farmacologia para Enfermagem</span></h1>
 <p class="sub">Cada medicamento em uma página: como age, como preparar e administrar, os <b>cuidados de enfermagem</b> e o <b>alerta de plantão</b> com o erro mais comum. Tudo num app no seu celular para consultar em segundos.</p>
-<img src="img/mockup.webp" alt="Mapas mentais de farmacologia para enfermagem no app e em PDF" width="768" height="768">
+<img src="img/hero-mapas.webp" alt="Mapas mentais ilustrados de farmacologia para enfermagem: noradrenalina, heparina e ceftriaxona" width="1000" height="1000">
 <a class="cta" href="#planos">Quero acessar os mapas</a>
 <div class="seals"><span>⚡ Acesso imediato</span><span>💳 Pagamento único</span><span>🛡️ 7 dias de garantia</span></div>
 <p class="seals" style="margin-top:6px">📩 Receba o acesso no seu WhatsApp e no e-mail</p>
@@ -169,6 +172,9 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 </div>
 <div class="mq"><div class="tr" id="m1"></div></div>
 <div class="mq r" style="margin-top:16px"><div class="tr" id="m2"></div></div>
+<div class="w"><h3 style="text-align:center;margin:26px 0 6px">Veja alguns mapas por inteiro</h3><p class="lead" style="text-align:center;margin-bottom:14px">Toque para ampliar.</p>
+<div class="gal"><img loading="lazy" src="img/g-49.webp" alt="Mapa mental" onclick="zoomMapa('app/mapas/mapa-49.webp')"><img loading="lazy" src="img/g-54.webp" alt="Mapa mental" onclick="zoomMapa('app/mapas/mapa-54.webp')"><img loading="lazy" src="img/g-47.webp" alt="Mapa mental" onclick="zoomMapa('app/mapas/mapa-47.webp')"><img loading="lazy" src="img/g-07.webp" alt="Mapa mental" onclick="zoomMapa('app/mapas/mapa-07.webp')"></div></div>
+<div id="zm" onclick="this.classList.remove('on')"><img alt=""></div>
 <div class="w"><a class="cta" href="#planos">Quero estudar com os mapas</a></div>
 </section>
 
@@ -297,9 +303,10 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 
 <script>
 // marquee
-(function(){const a=[1,7,19,24,49,52,56,59,65,71,77,80],b=[2,9,13,27,34,39,45,48,54,67,82,85];
+(function(){const a=[49,19,7,46,15,1,50,27,11,34,45,9],b=[54,47,48,39,28,8,51,41,30,22,44,2];
 const h=l=>l.concat(l).map(n=>`<img loading="lazy" src="app/mini/mapa-${String(n).padStart(2,'0')}.webp" alt="">`).join('');
 document.getElementById('m1').innerHTML=h(a);document.getElementById('m2').innerHTML=h(b)})();
+function zoomMapa(src){const z=document.getElementById('zm');z.querySelector('img').src=src;z.classList.add('on')}
 // timer
 (function(){let t=15*60;try{const s=+sessionStorage.getItem('tm');if(s>0)t=s}catch(e){}const el=document.getElementById('tm');
 setInterval(()=>{t=Math.max(0,t-1);try{sessionStorage.setItem('tm',t)}catch(e){}el.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')},1000)})();
