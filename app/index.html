@@ -149,7 +149,9 @@ table.t th{font-size:12px;color:var(--mut)}
 <div class="lb" id="lb"><button class="x" onclick="closeLB()">×</button><img id="lbimg" alt=""></div>
 <script src="data.js"></script>
 <script src="casos.js"></script>
-<script>(function(){let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;CASOS.forEach(c=>{const o=c[1].map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}c[1]=o.map(x=>x[0]);c[2]=o.findIndex(x=>x[1]===c[2])})})();</script>
+<script src="questoes.js"></script>
+<script>(function(){let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;CASOS.forEach(c=>{const o=c[1].map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}c[1]=o.map(x=>x[0]);c[2]=o.findIndex(x=>x[1]===c[2])})})();
+(function(){let seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;QUESTOES.forEach(q=>{const o=q[2].map((t,i)=>[t,i]);for(let i=o.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]]}q[2]=o.map(x=>x[0]);q.splice(3,0,o.findIndex(x=>x[1]===0))})})();</script>
 <script>
 /* ========= CONFIG ========= */
 const LINK_UPGRADE='https://pay.wiapy.com/5BySAj33hRe'; // link do checkout do plano Completo (upgrade)
@@ -183,7 +185,7 @@ const ic={
 
 /* ========= ROUTER ========= */
 let V={v:'home',g:'Todos',q:''};
-function go(v,push=true){V=Object.assign({},V,v);if(push)history.pushState(V,'',location.pathname+location.hash);render();window.scrollTo(0,0)}
+function go(v,push=true){if(v.v&&v.v!==V.v){V={v:V.v,g:V.g,q:V.q}}V=Object.assign({},V,v);if(push)history.pushState(V,'',location.pathname+location.hash);render();window.scrollTo(0,0)}
 window.onpopstate=e=>{V=e.state||{v:'home',g:'Todos',q:''};render()};
 history.replaceState(V,'',location.pathname+location.hash);
 
@@ -199,7 +201,7 @@ function tryCode(){const c=$('#cod').value.trim();const k=Object.keys(CODES).fin
 function item(m){return `<button class="item" onclick="go({v:'map',n:${m.n}})"><img loading="lazy" src="mini/mapa-${pad(m.n)}.webp" alt=""><div style="min-width:0"><div class="nm">${esc(m.nome)}</div><div class="cl">${esc(m.classe)}</div><span class="gp" style="background:${m.cor}">${esc(m.grupo)}</span></div><span class="num">${pad(m.n)}</span></button>`}
 function filtered(){const q=norm(V.q||'');return MAPAS.filter(m=>(V.g==='Todos'||m.grupo===V.g)&&(!q||norm(m.nome+' '+m.classe+' '+m.grupo+' '+m.ind.join(' ')).includes(q)))}
 function home(){const L=filtered();const isC=S.plan==='completo';
- const bon=[['bcalc','🧮','Calculadora de Gotejamento','#14968c'],['bdva','💉','Guia de Drogas Vasoativas','#c43c3c'],['bflash','🃏','Flashcards','#5a6fd6'],['bcasos','🩺','Casos Clínicos','#d97a1e'],['bantid','🛟','Tabela de Antídotos','#2f8f5b'],['bcertos','✅','Os 9 Certos','#7b57d1']];
+ const bon=[['bcalc','🧮','Calculadora de Gotejamento','#14968c'],['bdva','💉','Guia de Drogas Vasoativas','#c43c3c'],['bflash','🃏','Flashcards','#5a6fd6'],['bcasos','🩺','Casos Clínicos','#d97a1e'],['bquest','📝','Banco de Questões','#0e7490'],['bantid','🛟','Tabela de Antídotos','#2f8f5b'],['bcertos','✅','Os 9 Certos','#7b57d1']];
  return `<div class="top"><div class="wrap"><h1>Farmacologia para Enfermagem</h1><p>Consulte qualquer medicamento em segundos, no plantão ou nos estudos.</p><div class="stats"><span class="stat">💊 ${MAPAS.length} mapas</span><span class="stat">📚 ${GRUPOS.length} classes</span><span class="stat">${isC?'⭐ Plano Completo':'Plano Básico'}</span></div><div class="search">${ic.search}<input id="q" placeholder="Buscar remédio, classe ou indicação…" value="${esc(V.q||'')}" oninput="V.q=this.value;history.replaceState(V,'',location.pathname+location.hash);upList()"></div></div></div>
  <div class="wrap"><div class="sec" style="margin-top:18px">Bônus <small onclick="go({v:'bonus'})" style="cursor:pointer;color:var(--pri);font-weight:600">ver todos ›</small></div>
  <div class="bonusbar">${bon.map(b=>`<button class="bb" style="background:${b[3]}" onclick="go({v:'${b[0]}'})"><span>${b[1]}${isC?'':' 🔒'}</span><b>${b[2]}</b></button>`).join('')}</div>
@@ -233,10 +235,11 @@ const BONUS=[
  ['bdva','Bônus 2','Guia de Drogas Vasoativas e Diluições','Noradrenalina, adrenalina, dobutamina e mais, com calculadora de mcg/kg/min para mL/h.','#c43c3c'],
  ['bflash','Bônus 3',MAPAS.length+' Flashcards de Farmacologia','Toque para virar: classe, cuidados e alerta de cada remédio. Revise em 5 minutos.','#5a6fd6'],
  ['bcasos','Bônus 4','+'+(Math.floor(CASOS.length/10)*10)+' Casos Clínicos de Plantão','Situações reais do plantão com resposta comentada. Treine antes que aconteça.','#d97a1e'],
+ ['bquest','Bônus 5',QUESTOES.length+' Questões para Praticar','Questões por assunto com resposta comentada, cálculo de medicação e simulado rápido de 10 questões.','#0e7490'],
  ['bantid','Surpresa 1','Tabela de Antídotos','O antídoto de cada intoxicação comum, para achar em segundos.','#2f8f5b'],
  ['bcertos','Surpresa 2','Os 9 Certos da Medicação','O checklist de segurança que evita erro antes de cada administração.','#7b57d1']];
 function bonus(){const isC=S.plan==='completo';return `<div class="top"><div class="wrap"><h1>Seus bônus</h1><p>${isC?'Tudo liberado no seu plano Completo.':'Os bônus fazem parte do plano Completo.'}</p></div></div><div class="wrap">${isC?'':upsell()}<div class="bgrid">${BONUS.map(b=>`<button class="bcard" style="background:${b[4]}" onclick="go({v:'${b[0]}'})">${isC?'':'<span class="lock">🔒</span>'}<span class="tg">${b[1]}</span><h3>${b[2]}</h3><p>${b[3]}</p></button>`).join('')}</div></div>${nav()}`}
-function upsell(){return `<div class="up"><h3>⭐ Libere os bônus do plano Completo</h3><p>Calculadora de gotejamento, guia de drogas vasoativas, flashcards, casos clínicos e mais — tudo dentro do app.</p><a class="btn" href="${LINK_UPGRADE}">Quero liberar os bônus</a></div>`}
+function upsell(){return `<div class="up"><h3>⭐ Libere os bônus do plano Completo</h3><p>Calculadora de gotejamento, guia de drogas vasoativas, flashcards, casos clínicos, banco de questões e mais — tudo dentro do app.</p><a class="btn" href="${LINK_UPGRADE}">Quero liberar os bônus</a></div>`}
 function locked(t){return ph(t)+`<div class="wrap">${upsell()}</div>${nav()}`}
 
 /* --- Calculadora --- */
@@ -294,6 +297,28 @@ ${a!=null?`<div class="exp"><b>${a===c[2]?'✅ Correto!':'❌ Resposta certa: '+
 function resp(k){V.a=k;if(k===CASOS[V.i||0][2]){S.ok=(S.ok||0)+1;save(S)}history.replaceState(V,'',location.pathname+location.hash);render()}
 function cs(d){V.i=((V.i||0)+d+CASOS.length)%CASOS.length;V.a=null;history.replaceState(V,'',location.pathname+location.hash);render();scrollTo(0,0)}
 
+
+/* --- Banco de Questões --- */
+const QTEMAS=[...new Set(QUESTOES.map(q=>q[0]))];
+function qStat(ids){const r=S.qr||{};let a=0,o=0;ids.forEach(i=>{if(r[i]!=null){a++;if(r[i])o++}});return [a,o]}
+function bquest(){const tm=V.tm;if(tm==null){const all=QUESTOES.map((_,i)=>i);const [a,o]=qStat(all);
+ return ph('Banco de Questões')+`<div class="wrap"><div class="panel"><h3>📝 ${QUESTOES.length} questões para praticar</h3><p class="sub">Escolha um assunto ou faça um simulado rápido. Cada resposta vem comentada.</p><div class="prog"><i style="width:${a/QUESTOES.length*100}%"></i></div><p class="note" style="margin:6px 0 0">Respondidas: ${a} de ${QUESTOES.length} · acertos: ${o}${a?' ('+Math.round(o/a*100)+'%)':''}</p>
+ <button class="btn" style="margin-top:12px" onclick="qSim()">🎯 Simulado rápido (10 questões aleatórias)</button></div>
+ <div class="sec">Assuntos</div>${QTEMAS.map(t=>{const ids=QUESTOES.map((q,i)=>q[0]===t?i:-1).filter(i=>i>=0);const [a2,o2]=qStat(ids);return `<button class="dva" style="display:block;width:100%;text-align:left;cursor:pointer;font:inherit" onclick="go({v:'bquest',tm:'${t}',i:0,a:null})"><h4>${esc(t)}</h4><div class="k">${ids.length} questões · respondidas ${a2} · acertos ${o2}</div></button>`}).join('')}
+ ${a?'<button class="btn sec2" style="margin-top:10px" onclick="if(confirm(\'Zerar seu progresso nas questões?\')){S.qr={};save(S);render()}">Zerar progresso</button>':''}
+ <p class="note">Material de estudo. Na prática, siga sempre a prescrição e os protocolos da instituição.</p></div>${nav()}`}
+ const ids=tm==='__sim'?(V.sl||[]):QUESTOES.map((q,i)=>q[0]===tm?i:-1).filter(i=>i>=0);const i=V.i||0;
+ if(tm==='__sim'&&i>=ids.length){const ok=(V.sr||[]).filter(Boolean).length;return ph('Simulado rápido')+`<div class="wrap"><div class="panel" style="text-align:center"><h3>Resultado</h3><p style="font-size:40px;margin:10px 0;font-weight:800">${ok}/${ids.length}</p><p class="sub">${ok>=8?'Excelente! Você está afiada.':ok>=5?'Bom! Revise os mapas dos que errou.':'Continue praticando: revise os mapas e tente de novo.'}</p><button class="btn" onclick="qSim()">Fazer outro simulado</button><button class="btn sec2" style="margin-top:8px" onclick="go({v:'bquest',tm:null})">Voltar aos assuntos</button></div></div>${nav()}`}
+ const n=ids[i];const q=QUESTOES[n];if(!q){V.tm=null;V.i=0;return bquest()}const a=V.a;
+ return ph(tm==='__sim'?'Simulado rápido':esc(tm))+`<div class="wrap"><div class="prog"><i style="width:${(i+1)/ids.length*100}%"></i></div><p class="note" style="text-align:center">Questão ${i+1} de ${ids.length}${tm==='__sim'?'':' · '+esc(q[0])}</p>
+ <div class="panel"><p class="q">${esc(q[1])}</p>${q[2].map((o,k)=>`<button class="opt ${a!=null?(k===q[3]?'ok':(k===a?'no':'')):''}" ${a!=null?'disabled':''} onclick="qResp(${k})">${String.fromCharCode(65+k)}) ${esc(o)}</button>`).join('')}
+ ${a!=null?`<div class="exp"><b>${a===q[3]?'✅ Correto!':'❌ Resposta certa: '+String.fromCharCode(65+q[3])}</b><br>${esc(q[4])}</div>`:''}</div>
+ <div class="mnav"><button onclick="${tm==='__sim'?'':'qNav(-1)'}" ${tm==='__sim'||i===0?'disabled style="opacity:.4"':''}>‹ Anterior</button><button onclick="go({v:'bquest',tm:null})">Assuntos</button><button onclick="qNav(1)" ${a==null&&tm==='__sim'?'disabled style="opacity:.4"':''}>${tm==='__sim'&&i===ids.length-1?'Ver resultado ›':'Próxima ›'}</button></div></div>${nav()}`}
+function qResp(k){const tm=V.tm;const ids=tm==='__sim'?V.sl:QUESTOES.map((q,i)=>q[0]===tm?i:-1).filter(i=>i>=0);const n=ids[V.i||0];const ok=k===QUESTOES[n][3];
+ V.a=k;S.qr=S.qr||{};S.qr[n]=ok;save(S);if(tm==='__sim'){V.sr=(V.sr||[]).slice();V.sr[V.i||0]=ok}history.replaceState(V,'',location.pathname+location.hash);render()}
+function qNav(d){const tm=V.tm;const len=tm==='__sim'?V.sl.length:QUESTOES.filter(q=>q[0]===tm).length;let i=(V.i||0)+d;if(tm==='__sim'){V.i=Math.min(i,len)}else{V.i=(i+len)%len}V.a=null;history.replaceState(V,'',location.pathname+location.hash);render();scrollTo(0,0)}
+function qSim(){const all=QUESTOES.map((_,i)=>i);for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}go({v:'bquest',tm:'__sim',sl:all.slice(0,10),sr:[],i:0,a:null})}
+
 /* --- Antídotos --- */
 const ANT=[['Opioides (morfina, fentanil, tramadol)','Naloxona'],['Benzodiazepínicos (diazepam, midazolam)','Flumazenil'],['Heparina','Sulfato de protamina'],['Varfarina','Vitamina K (e complexo protrombínico)'],['Sulfato de magnésio','Gluconato de cálcio'],['Paracetamol','N-acetilcisteína'],['Insulina / sulfonilureias','Glicose (e glucagon)'],['Organofosforados e carbamatos','Atropina (e pralidoxima)'],['Digoxina','Anticorpo antidigoxina (Fab)'],['Betabloqueadores','Glucagon'],['Bloqueadores de canal de cálcio','Gluconato/cloreto de cálcio'],['Extravasamento de noradrenalina/dopamina','Fentolamina (no local)'],['Reação extrapiramidal (metoclopramida, haloperidol)','Biperideno ou difenidramina'],['Metotrexato','Ácido folínico (leucovorina)'],['Metanol e etilenoglicol','Fomepizol ou etanol'],['Cianeto (ex.: nitroprussiato)','Hidroxocobalamina']];
 function bantid(){return ph('Tabela de Antídotos')+`<div class="wrap"><div class="panel"><table class="t"><tr><th>Intoxicação por</th><th>Antídoto</th></tr>${ANT.map(a=>`<tr><td>${a[0]}</td><td><b>${a[1]}</b></td></tr>`).join('')}</table><p class="note">Dose e via sempre conforme prescrição médica e protocolo. Em intoxicações, acione também o CIATox da sua região.</p></div></div>${nav()}`}
@@ -304,7 +329,7 @@ function bcertos(){return ph('Os 9 Certos da Medicação')+`<div class="wrap">${
 /* ========= RENDER ========= */
 function render(){if(!S.plan){$('#app').innerHTML=gate();return}syncHash();const v=V.v;let h;
  if(v.startsWith('b')&&v!=='bonus'&&S.plan!=='completo'){h=locked((BONUS.find(b=>b[0]===v)||[,'',''])[2])}
- else h=({home,fav,map:mapa,bonus,bcalc,bdva,bflash,bcasos,bantid,bcertos}[v]||home)();
+ else h=({home,fav,map:mapa,bonus,bcalc,bdva,bflash,bcasos,bquest,bantid,bcertos}[v]||home)();
  $('#app').innerHTML=h;
  if(v==='bdva'&&S.plan==='completo')setD();
  if(v==='bcalc'&&(V.t==='soro'))rSoro();}
