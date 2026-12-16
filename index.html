@@ -121,6 +121,7 @@ h2 em{font-style:normal;color:var(--pri)}
 .p .cta{margin-top:16px;font-size:16px;padding:16px}
 .p .cta.lt{background:#fff;color:var(--pri2);border:2px solid var(--pri);box-shadow:none;animation:none}
 .p .nt{text-align:center;font-size:12.5px;color:var(--mut);margin-top:8px}
+@media(max-width:700px){.p.best{order:-1;margin-bottom:6px}}
 /* garantia */
 .gar{display:flex;gap:26px;align-items:center;max-width:820px;margin:0 auto;flex-wrap:wrap;justify-content:center}
 .seal{width:170px;height:170px;border-radius:50%;background:conic-gradient(#f0a500,#ffd46b,#f0a500,#ffd46b,#f0a500);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 12px 30px rgba(240,165,0,.35)}
@@ -164,6 +165,7 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 <p class="sub">Cada medicamento em uma página: como age, como preparar e administrar, os <b>cuidados de enfermagem</b> e o <b>alerta de plantão</b> com o erro mais comum. Tudo num app no seu celular para consultar em segundos.</p>
 <img src="img/mockup-novo.webp" style="mix-blend-mode:multiply" alt="Farmacologia para Enfermagem: mapas mentais, PDF e app no celular" width="1000" height="1000">
 <a class="cta" href="#planos">Quero acessar os mapas</a>
+<p class="seals" style="margin-top:10px;font-size:15px;color:var(--tx)">A partir de <b>R$ 10,00</b> · pagamento único</p>
 <div class="seals"><span>⚡ Acesso imediato</span><span>💳 Pagamento único</span><span>🛡️ 7 dias de garantia</span></div>
 <p class="seals" style="margin-top:6px">📩 Receba o acesso no seu WhatsApp e no e-mail</p>
 </div></header>
@@ -174,8 +176,27 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 </div>
 <div class="mq"><div class="tr" id="m1"></div></div>
 <div class="mq r" style="margin-top:16px"><div class="tr" id="m2"></div></div>
-<div class="w"><a class="cta" href="#planos">Quero estudar com os mapas</a></div>
 </section>
+
+<section class="planos" id="planos"><div class="w">
+<h2>Escolha a opção ideal para você</h2>
+<div class="urg">⏰ Estes são os valores de <b>lançamento do app</b>. Quando os próximos módulos forem adicionados, o preço sobe. Quem entra agora garante este valor para sempre.</div>
+<div class="pl">
+<div class="p"><h3>Plano Básico</h3><p class="ds">Só os mapas</p>
+<ul><li>+80 Mapas Mentais de Farmacologia para Enfermagem</li><li>Acesso no app e em PDF</li><li class="x">Calculadora de Gotejamento e Doses</li><li class="x">Guia de Drogas Vasoativas</li><li class="x">Banco de questões, flashcards e casos clínicos</li><li class="x">Tabela de Antídotos e 9 Certos</li></ul>
+<div class="pre"><s>De R$ 47,90</s><div class="v"><small>R$</small>10<small>,00</small></div><div class="ec">pagamento único</div></div>
+<button class="cta lt" onclick="abrirPop()">Quero somente o básico</button></div>
+<div class="p best"><span class="rib">⭐ MAIS ESCOLHIDO</span><h3>Plano Completo</h3><p class="ds">Mapas + app completo + 6 bônus <b style="color:#11924f">(R$ 127 em bônus grátis)</b></p>
+<ul><li>+80 Mapas Mentais de Farmacologia para Enfermagem</li><li>Acesso no app e em PDF</li><li class="g"><b>Bônus 1:</b> Calculadora de Gotejamento e Doses</li><li class="g"><b>Bônus 2:</b> Guia de Drogas Vasoativas e Diluições</li><li class="g"><b>Bônus 3:</b> +80 Flashcards</li><li class="g"><b>Bônus 4:</b> +50 Casos Clínicos de Plantão</li><li class="g"><b>Bônus 5:</b> Tabela de Antídotos</li><li class="g"><b>Bônus 6:</b> Os 9 Certos da Medicação</li><li>Banco de questões comentadas</li><li>Acesso vitalício e atualizações</li></ul>
+<div class="pre"><s>De R$ 97,90</s><div class="v"><small>R$</small>24<small>,90</small></div><div class="ec">Você economiza R$ 73,00 · pagamento único</div></div>
+<a class="cta" href="https://pay.wiapy.com/PwQMrUxUUy0">Quero o plano completo</a>
+<p class="nt">🛡️ 7 dias de garantia · Acesso imediato</p></div>
+</div></div></section>
+
+<section><div class="w"><div class="gar">
+<div class="seal"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></div>
+<div class="t"><h2>Garantia incondicional de 7 dias</h2><p>Entre no app, abra os mapas, use as calculadoras no seu plantão. Se em até 7 dias você achar que não valeu, é só mandar um e-mail que devolvemos 100% do seu dinheiro. Sem perguntas e sem burocracia. O risco é todo nosso.</p></div>
+</div></div></section>
 
 <section><div class="w">
 <h2>O que cada mapa mental <em>inclui</em></h2>
@@ -186,95 +207,28 @@ footer .d{max-width:700px;margin:12px auto 0;font-size:12px;opacity:.8}
 <div class="f"><div class="i" style="background:#fff0f0">🩺</div><h3>Cuidados de enfermagem</h3><p>O que avaliar antes, durante e depois. É o bloco que os materiais comuns não trazem.</p></div>
 <div class="f"><div class="i" style="background:#f5f0ff">⚠️</div><h3>Efeitos adversos e interações</h3><p>Os sinais que exigem atenção e as combinações perigosas mais comuns.</p></div>
 <div class="f"><div class="i" style="background:#fff3cd">🚨</div><h3>Alerta de plantão</h3><p>O erro mais comum com cada remédio, destacado para você nunca cometer.</p></div>
+<a class="cta" href="#planos">Quero acessar os mapas</a>
 </div></div></section>
-
-<section class="dor"><div class="w">
-<h2>Quantas vezes você ficou em dúvida na hora de preparar um medicamento e teve que parar tudo para procurar?</h2>
-<p class="lead">No plantão não dá tempo de abrir bula, livro ou grupo de WhatsApp. E a dúvida aparece justamente nas situações em que um erro custa caro.</p>
-<div class="cases">
-<div class="case"><b>CEFTRIAXONA</b>Pode correr no mesmo acesso do Ringer lactato?</div>
-<div class="case"><b>CLORETO DE POTÁSSIO</b>Qual a velocidade segura numa veia periférica?</div>
-<div class="case"><b>FENITOÍNA</b>Dilui em soro glicosado ou fisiológico?</div>
-<div class="case"><b>NORADRENALINA</b>Quantos mL/h para 0,1 mcg/kg/min?</div>
-</div>
-<p class="lead" style="margin-top:22px">Com os mapas no celular, a resposta está a <b>dois toques</b> de distância. Você trabalha com mais segurança e para de depender da sorte e da memória.</p>
-<a class="cta" href="#planos">Quero administrar com mais segurança</a>
-</div></section>
-
-<section><div class="w">
-<h2>Este material é ideal para você que…</h2>
-<div class="pq">
-<div><h3>É técnico ou auxiliar de enfermagem</h3><p>Prepara e administra medicação todos os dias e quer ter certeza do que está fazendo.</p></div>
-<div><h3>É enfermeiro(a) assistencial</h3><p>Precisa conferir prescrições, orientar a equipe e responder dúvidas rápido.</p></div>
-<div><h3>Está no curso técnico ou na graduação</h3><p>Quer passar em farmacologia e chegar no estágio sem medo da sala de medicação.</p></div>
-<div><h3>Vai fazer concurso ou residência</h3><p>Precisa revisar farmacologia sem livros densos, slides e anotações espalhadas.</p></div>
-<div><h3>Trabalha em UTI, UPA ou pronto-socorro</h3><p>Lida com drogas vasoativas, sedação e emergências e não pode errar cálculo nem diluição.</p></div>
-<div><h3>Prefere informação visual e direta</h3><p>Aprende melhor com páginas ilustradas, blocos coloridos e frases curtas.</p></div>
-</div>
-<a class="cta" href="#planos">Quero os mapas agora</a>
-</div></section>
 
 <section class="app"><div class="w">
 <h2>Tudo dentro de um <em>app</em> no seu celular</h2>
-<p class="lead">Não é só um PDF. Você busca o remédio pelo nome, filtra por classe, salva os favoritos e abre o mapa em tela cheia. Funciona no Android e no iPhone, sem instalar nada da loja.</p>
+<p class="lead">Busque o remédio pelo nome e abra o mapa em segundos. Funciona no Android e no iPhone, sem instalar nada.</p>
 <div class="phones">
 <div class="phn"><div class="fr"><img loading="lazy" src="img/t-home.webp?v=3" alt="Busca por nome e classe"></div><p>Busca por nome e classe</p></div>
 <div class="phn"><div class="fr"><img loading="lazy" src="img/t-mapa.webp?v=3" alt="Mapas ilustrados em tela cheia"></div><p>Mapas ilustrados em tela cheia</p></div>
 <div class="phn"><div class="fr"><img loading="lazy" src="img/t-quest.webp?v=3" alt="Banco de questões comentadas"></div><p>Banco de questões comentadas</p></div>
-<div class="phn"><div class="fr"><img loading="lazy" src="img/t-dva.webp?v=3" alt="Calculadora de drogas vasoativas"></div><p>Calculadora de drogas vasoativas</p></div>
 <div class="phn"><div class="fr"><img loading="lazy" src="img/t-calc.webp?v=3" alt="Calculadora de gotejamento"></div><p>Calculadora de gotejamento</p></div>
-<div class="phn"><div class="fr"><img loading="lazy" src="img/t-casos.webp?v=3" alt="Casos clínicos de plantão"></div><p>Casos clínicos de plantão</p></div>
-<div class="phn"><div class="fr"><img loading="lazy" src="img/t-flash.webp?v=3" alt="Flashcards para revisar"></div><p>Flashcards para revisar</p></div>
-<div class="phn"><div class="fr"><img loading="lazy" src="img/t-bonus.webp?v=3" alt="Todos os bônus no app"></div><p>Todos os bônus no app</p></div>
 </div>
-<p class="seals">👉 Arraste para o lado para ver mais telas</p>
 </div></section>
 
-<section><div class="w">
-<h2>Veja tudo o que você vai receber</h2>
-<div class="box"><h3>💊 +80 Mapas Mentais de Farmacologia para Enfermagem</h3>
-<ul>
-<li>86 medicamentos da rotina de enfermagem, cada um em uma página ilustrada.</li>
-<li>Analgésicos, AINEs, opioides, antibióticos, cardiovasculares, drogas vasoativas, anticoagulantes, insulinas, corticoides, sedativos, eletrólitos e mais.</li>
-<li>Organizados por classe e com busca por nome no app.</li>
-<li>Mecanismo, indicações, administração, cuidados de enfermagem, efeitos adversos e interações.</li>
-<li>Alerta de plantão com o erro mais comum de cada medicamento.</li>
-<li>App para celular + PDF completo para baixar e imprimir.</li>
-</ul>
-<div class="pills"><span>App no celular</span><span>PDF para imprimir</span><span>Acesso vitalício</span><span>Acesso imediato</span></div>
-</div></div></section>
 
-<section class="bon"><div class="w">
-<h2>E não para por aí: você também recebe <em>6 bônus</em> no plano Completo</h2>
-<p class="lead">Ferramentas que você usa no plantão, todas dentro do app.</p>
-<div class="bgr">
-<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-1.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #1</div><h3>Calculadora de Gotejamento e Doses</h3><p>Gotas/min, microgotas, mL/h, regra de três da dose e transformação de soro, com a fórmula aparecendo na tela.</p><div class="pr"><s>R$ 27,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-2.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #2</div><h3>Guia de Drogas Vasoativas e Diluições</h3><p>Noradrenalina, adrenalina, dobutamina, nitroprussiato e mais, com calculadora de mcg/kg/min para mL/h.</p><div class="pr"><s>R$ 29,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-3.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #3</div><h3>+80 Flashcards de Farmacologia</h3><p>Toque para virar e revise classe, cuidados e alerta de cada remédio em poucos minutos.</p><div class="pr"><s>R$ 19,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-4.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #4</div><h3>+50 Casos Clínicos de Plantão</h3><p>Situações reais com resposta comentada: depressão respiratória por opioide, extravasamento, intoxicação por magnésio e muito mais.</p><div class="pr"><s>R$ 24,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-5.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #5</div><h3>Tabela de Antídotos</h3><p>O antídoto de cada intoxicação comum, para encontrar em segundos.</p><div class="pr"><s>R$ 14,90</s><span>GRÁTIS</span></div></div></div>
-<div class="bc"><div class="im"><img loading="lazy" src="img/bonus-6.webp" alt=""></div><div class="tx"><div class="n">BÔNUS #6</div><h3>Os 9 Certos da Medicação</h3><p>O checklist de segurança para conferir antes de cada administração.</p><div class="pr"><s>R$ 9,90</s><span>GRÁTIS</span></div></div></div>
-</div></div></section>
 
-<section class="planos" id="planos"><div class="w">
-<h2>Escolha a opção ideal para você</h2>
-<div class="urg">⏰ Estes são os valores de <b>lançamento do app</b>. Quando os próximos módulos forem adicionados, o preço sobe. Quem entra agora garante este valor para sempre.</div>
-<div class="pl">
-<div class="p"><h3>Plano Básico</h3><p class="ds">Só os mapas</p>
-<ul><li>+80 Mapas Mentais de Farmacologia para Enfermagem</li><li>Acesso no app e em PDF</li><li class="x">Calculadora de Gotejamento e Doses</li><li class="x">Guia de Drogas Vasoativas</li><li class="x">Flashcards e Casos Clínicos</li><li class="x">Tabela de Antídotos e 9 Certos</li></ul>
-<div class="pre"><s>De R$ 47,90</s><div class="v"><small>R$</small>10<small>,00</small></div><div class="ec">pagamento único</div></div>
-<button class="cta lt" onclick="abrirPop()">Quero somente o básico</button></div>
-<div class="p best"><span class="rib">⭐ MAIS ESCOLHIDO</span><h3>Plano Completo</h3><p class="ds">Mapas + app completo + 6 bônus</p>
-<ul><li>+80 Mapas Mentais de Farmacologia para Enfermagem</li><li>Acesso no app e em PDF</li><li class="g"><b>Bônus 1:</b> Calculadora de Gotejamento e Doses</li><li class="g"><b>Bônus 2:</b> Guia de Drogas Vasoativas e Diluições</li><li class="g"><b>Bônus 3:</b> +80 Flashcards</li><li class="g"><b>Bônus 4:</b> +50 Casos Clínicos de Plantão</li><li class="g"><b>Bônus 5:</b> Tabela de Antídotos</li><li class="g"><b>Bônus 6:</b> Os 9 Certos da Medicação</li><li>Acesso vitalício e atualizações</li></ul>
-<div class="pre"><s>De R$ 97,90</s><div class="v"><small>R$</small>24<small>,90</small></div><div class="ec">Você economiza R$ 73,00 · pagamento único</div></div>
-<a class="cta" href="https://pay.wiapy.com/PwQMrUxUUy0">Quero o plano completo</a>
-<p class="nt">🛡️ 7 dias de garantia · Acesso imediato</p></div>
-</div></div></section>
 
-<section><div class="w"><div class="gar">
-<div class="seal"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></div>
-<div class="t"><h2>Garantia incondicional de 7 dias</h2><p>Entre no app, abra os mapas, use as calculadoras no seu plantão. Se em até 7 dias você achar que não valeu, é só mandar um e-mail que devolvemos 100% do seu dinheiro. Sem perguntas e sem burocracia. O risco é todo nosso.</p></div>
-</div></div></section>
+
+
+
+
+
 
 <section style="background:var(--bg)"><div class="w">
 <h2>Perguntas frequentes</h2>
